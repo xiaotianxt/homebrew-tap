@@ -30,11 +30,23 @@ class Tg < Formula
 
   def caveats
     <<~EOS
-      `tg keys --method login` captures key material while you log out and back in once.
-      It needs root. macOS uses dtrace (bundled with macOS), after an ad-hoc re-sign of
-      the client; `--method lldb-login` is a slower fallback needing Apple Command Line
-      Tools. Linux uses a kernel uprobe, which needs a mounted tracefs.
+      `tg keys login` captures key material while you log out and back in once.
+      It needs root. macOS uses dtrace (bundled with macOS), after an ad-hoc re-sign
+      of the client; `tg keys lldb-login` is a slower fallback needing Apple Command
+      Line Tools. Linux uses a kernel uprobe, which needs a mounted tracefs.
+
+      The MCP server runs as a Homebrew service, off by default. Start it on demand
+      with `brew services run tg` (this login session) or `brew services start tg`
+      (also at every login). `brew upgrade` restarts it automatically while running.
     EOS
+  end
+
+  service do
+    run [opt_bin/"tg", "mcp", "serve"]
+    keep_alive true
+    process_type :background
+    log_path var/"log/tg-mcp.log"
+    error_log_path var/"log/tg-mcp.log"
   end
 
   def install

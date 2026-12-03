@@ -1,13 +1,13 @@
 class Tg < Formula
   desc "本地 Telegram 桌面聊天记录读取 CLI 工具"
   homepage "https://github.com/xiaotianxt/tg"
-  version "3.1.3"
+  version "3.2.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/xiaotianxt/tg/releases/download/v3.1.3/tg-v3.1.3-darwin-arm64.tar.gz"
-      sha256 "5b8b78884ad11b9968e01b84c66aad318a7b6160fb807d03b989179c5889ddc4"
+      url "https://github.com/xiaotianxt/tg/releases/download/v3.2.0/tg-v3.2.0-darwin-arm64.tar.gz"
+      sha256 "5b22386132c89e91044fcd070dcacc4ab84311b9f15980fc3259923d564fe419"
     else
       odie "tg provides prebuilt macOS releases for Apple Silicon only"
     end
@@ -15,11 +15,11 @@ class Tg < Formula
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/xiaotianxt/tg/releases/download/v3.1.3/tg-v3.1.3-linux-arm64.tar.gz"
-      sha256 "8d909e212e5b2b73bb2b86abea6eb965666b7a1ebd12f3c74ab25ea536bed41f"
+      url "https://github.com/xiaotianxt/tg/releases/download/v3.2.0/tg-v3.2.0-linux-arm64.tar.gz"
+      sha256 "06e7433c7eea58e35f23da9e548b821ca4cfc18c343ebf23bee85edec9bedf05"
     elsif Hardware::CPU.intel?
-      url "https://github.com/xiaotianxt/tg/releases/download/v3.1.3/tg-v3.1.3-linux-x86_64.tar.gz"
-      sha256 "43f4866f6f0e1790c58fa18bd9744e1f757f2924d29be6914aa3ef0682799c9e"
+      url "https://github.com/xiaotianxt/tg/releases/download/v3.2.0/tg-v3.2.0-linux-x86_64.tar.gz"
+      sha256 "56e44393c705af931f0896333a0f9b85878cf4e06597070592047202f89ed5f9"
     else
       odie "unsupported Linux architecture"
     end

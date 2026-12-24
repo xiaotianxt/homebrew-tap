@@ -1,16 +1,16 @@
 class Bro < Formula
   desc "Local MCP server for browser automation"
   homepage "https://github.com/xiaotianxt/bro"
-  version "2.5.1"
+  version "2.6.0"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/xiaotianxt/bro/releases/download/v2.5.1/bro-v2.5.1-aarch64-apple-darwin.tar.gz"
-      sha256 "3facb0c65a044d325aa2eb1e069908705d42f7621d266e511ab7b6958f871b25"
+      url "https://github.com/xiaotianxt/bro/releases/download/v2.6.0/bro-v2.6.0-aarch64-apple-darwin.tar.gz"
+      sha256 "fb7fea6e67a31a6f7b7432319d6fd4459ace4056bcaf5c87e7efdf94f73bef37"
     elsif Hardware::CPU.intel?
-      url "https://github.com/xiaotianxt/bro/releases/download/v2.5.1/bro-v2.5.1-x86_64-apple-darwin.tar.gz"
-      sha256 "9019c66ff9b18400768c84c9cfda8854d7153aacd1be2c0a13b66a3be167ac5e"
+      url "https://github.com/xiaotianxt/bro/releases/download/v2.6.0/bro-v2.6.0-x86_64-apple-darwin.tar.gz"
+      sha256 "f0e6b12b0380786acb3391a4e9cb101d6864e4902d0e4d621b9da41b742f304b"
     else
       odie "unsupported macOS architecture"
     end
@@ -18,11 +18,11 @@ class Bro < Formula
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/xiaotianxt/bro/releases/download/v2.5.1/bro-v2.5.1-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "37baff1dde1d05304a63eecf0c77117601193453528011938d5abe43a1e3a967"
+      url "https://github.com/xiaotianxt/bro/releases/download/v2.6.0/bro-v2.6.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "362f0e7cf009e0e11128d7da40e1994c6d6b781ba8fa182962226ba66c88d899"
     elsif Hardware::CPU.intel?
-      url "https://github.com/xiaotianxt/bro/releases/download/v2.5.1/bro-v2.5.1-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "c0c0c1b624623991f8cac7ea546d52b5d2564627a7e6c7b883ca966daa366119"
+      url "https://github.com/xiaotianxt/bro/releases/download/v2.6.0/bro-v2.6.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "c80b59065d6dada1b8f53c1182bca947165b20d81cd00064533c87a8f00c3966"
     else
       odie "unsupported Linux architecture"
     end
@@ -34,8 +34,8 @@ class Bro < Formula
   end
 
   resource "extension" do
-    url "https://github.com/xiaotianxt/bro/releases/download/v2.5.1/bro-extension-v2.5.1.zip"
-    sha256 "7dd1b219bd4943023182bf007646a750fbf525d0c347a70f0d7ddbb402412790"
+    url "https://github.com/xiaotianxt/bro/releases/download/v2.6.0/bro-extension-v2.6.0.zip"
+    sha256 "0244c9bb64c3503f31049ef65cda3a4f52678a997ec15bbc06568488f3c0f3f5"
   end
 
   def install
